@@ -15,6 +15,7 @@ func main() {
 	flag.Float64Var(&storageGB, "storage", 500, "Storage per month (GB)")
 	startMonth := flag.Int("start", 1, "Start month (1-36)")
 	endMonth := flag.Int("end", 36, "End month (1-36)")
+	csvOut := flag.Bool("csv", false, "Write provider comparison as CSV")
 	flag.Parse()
 
 	if *startMonth < 1 || *endMonth > 36 {
@@ -54,6 +55,13 @@ func main() {
 	models := []*comparison.CostModel{aws, gcp, azure}
 
 	results := comparison.CompareProviders(models, alloc, window)
+	if *csvOut {
+		if err := comparison.WriteCSV(os.Stdout, results, window); err != nil {
+			fmt.Fprintf(os.Stderr, "write CSV: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
 	analysis := comparison.SavingsAnalysis(results)
 
 	report := comparison.GenerateReport(results, analysis, window)

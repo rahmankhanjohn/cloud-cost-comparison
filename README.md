@@ -44,6 +44,9 @@ compare --hours 1460 --transfer 5000 --storage 2000
 # Custom time window (months 13-36 for years 2-3)
 compare --start 13 --end 36
 
+# Export provider summaries as CSV
+compare --csv --start 13 --end 36 > comparison.csv
+
 # Help
 compare --help
 ```
@@ -57,6 +60,10 @@ compare --help
 | `--storage` | 500 | Storage per month (GB) |
 | `--start` | 1 | Start month (1-36) |
 | `--end` | 36 | End month (1-36) |
+| `--csv` | false | Write one CSV summary row per provider |
+
+CSV totals cover the selected window. Breakdown columns describe one month of
+the steady-state allocation, and all cost columns are in USD.
 
 ### Example output
 
